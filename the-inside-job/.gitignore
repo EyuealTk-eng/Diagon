@@ -1,0 +1,6 @@
+node_modules/
+clips/*
+!clips/.gitkeep
+stills/
+*.mp4
+*.wav

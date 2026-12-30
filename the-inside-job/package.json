@@ -1,0 +1,18 @@
+{
+  "name": "the-inside-job",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Assembles eight painted clips into a 32 s vertical short with grade, snow, shake, captions and a synthesized soundtrack",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "node assemble-short.mjs",
+    "animatic": "node assemble-short.mjs --animatic"
+  },
+  "dependencies": {
+    "@fontsource/inter": "6.0.2",
+    "@napi-rs/canvas": "1.2.1"
+  }
+}
