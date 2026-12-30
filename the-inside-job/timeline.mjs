@@ -12,7 +12,7 @@ export const SHOTS = [
   { id: '01', end: 1.0,  in: 0, speed: 1, focus: [0.5, 0.5], snow: 1.0, title: 'bakery, midnight' },
   { id: '02', end: 2.0,  in: 0, speed: 1, focus: [0.5, 0.5], snow: 1.0, title: 'the leap' },
   { id: '03', end: 6.0,  in: 0, speed: 1, focus: [0.5, 0.5], snow: 0.8, title: 'smash and grab' },
-  { id: '04', end: 9.0,  in: 0, speed: 1, focus: [0.5, 0.5], snow: 0.4, title: 'guard cat wakes' },
+  { id: '04', end: 9.0,  in: 1.35, speed: 1.2, focus: [0.5, 0.5], snow: 0.4, title: 'guard cat wakes' },
   { id: '05', end: 12.0, in: 0, speed: 1, focus: [0.5, 0.5], snow: 1.0, title: 'aerial chase' },
   { id: '06', end: 17.0, in: 0, speed: 1, focus: [0.5, 0.5], snow: 0.9, title: 'the tackle' },
   { id: '07', end: 22.5, in: 0, speed: 1, focus: [0.5, 0.5], snow: 0.5, title: 'the reward' },
@@ -48,7 +48,7 @@ export const SFX = [
   { at: 2.5,   sfx: 'squeak',    gain: 0.8, hz: 1150 },    // baker: "wait"
   { at: 3.5,   sfx: 'squeak',    gain: 1.0, hz: 1420 },    // baker: "help"
   { at: 4.4,   sfx: 'squeak',    gain: 0.8, hz: 1260 },
-  { at: 6.15,  sfx: 'snore',     gain: 0.8 },
+  { at: 6.0,   sfx: 'snore',     gain: 0.8, seconds: 0.65 }, // stops as the first eye opens
   { at: 7.15,  sfx: 'tag',       gain: 0.8 },              // collar tag jingles
   { at: 7.5,   sfx: 'swell',     gain: 0.9, seconds: 1.5 },// eyes snap sharp, tension rises to the cut
   { at: 9.0,   sfx: 'footsteps', gain: 1.0, seconds: 2.75 },

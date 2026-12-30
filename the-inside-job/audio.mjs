@@ -198,9 +198,9 @@ const FX = {
       }, { pan: 0.12, wet: 0.2, attack: 0.008 });
     });
   },
-  snore(at, g) {
+  snore(at, g, { seconds = 0.9 }) {
     const f = svf(2.2);
-    voice(fx, at, 0.9, 0.75 * g, (t, p) => f(noise(), 230 + 160 * p).bp * (0.55 + 0.45 * Math.sin(TAU * 27 * t)) * Math.sin(Math.PI * p) ** 1.5, { wet: 0.15 });
+    voice(fx, at, seconds, 0.75 * g, (t, p) => f(noise(), 230 + 160 * p).bp * (0.55 + 0.45 * Math.sin(TAU * 27 * t)) * Math.sin(Math.PI * p) ** 1.5, { wet: 0.15 });
   },
   tag(at, g) {
     for (const [d, k] of [[0, 1], [0.08, 0.6], [0.17, 0.8], [0.27, 0.35]])
