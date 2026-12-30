@@ -9,11 +9,20 @@ Part 1 of the pipeline. Each prompt is complete on its own, so you can paste it 
 3. Save each clip under the file name shown, in `clips/`. A 5 s clip covers every slot. Shot 7 needs 5.5 s and is slowed by about 10% if you give it 5.
 4. Run `npm install` once (FFmpeg must be on your PATH), then `node assemble-short.mjs`. If a clip's action starts late, set that shot's `in` value in `timeline.mjs` to skip its head.
 
-Two shots share a camera area: make shot 2 with shot 1's still attached as a second reference, so the roof and moon match. For a 16:9 version, change "Vertical 9:16" to "Horizontal 16:9" in each image prompt and use `--16x9`.
+Besides the reference sheet, attach one finished still as a second reference. It keeps the sets and scale consistent between shots:
+
+| Shots | Second reference | What it carries over |
+| --- | --- | --- |
+| 2, 3, 7 | shot 1's still | the bakery, sign, moon and lanterns |
+| 5, 8A, 8B, 8C | shot 6's still | cat and raccoon at the right relative size. Say in the prompt that it is a different place, or the whole setting gets copied |
+| 1, 6 | shot 4's still | paint texture and palette |
+
+For a 16:9 version, change "Vertical 9:16" to "Horizontal 16:9" in each image prompt and use `--16x9`.
 
 Do not ask the generator for snow-heavy air or on-screen text. The script adds foreground snow, grade, shake and captions so they match across all shots.
 
 **Negative prompt** (same for every shot). If your tool has no negative field, add this to the end of the image prompt after the word "Avoid:".
+Shots 1, 2, 3 and 7 may show the bakery sign, so allow that lettering there.
 
 ```text
 3D render, CGI, photorealism, flat vector art, geometric shapes, smooth digital gradients, plastic shading, daylight, neon colors, extra limbs, extra tails, duplicate characters, changed markings, captions, subtitles, watermark, logo, border
@@ -48,7 +57,7 @@ BAKERY: small two-storey timber bakery with a steep snow-loaded roof, crooked st
 
 RACCOON: lean, scruffy street raccoon, half the cat's height. Slate-grey fur, pale cream muzzle and brow stripes, crisp black bandit mask across the eyes, bushy tail with five charcoal rings, small notch torn from the left ear, narrow amber eyes, crooked grin. No clothing.
 
-SCENE: Wide static shot of the bakery alone in a snowy clearing at midnight. An oversized misty full moon hangs low behind the roofline. The raccoon crouches on the snowy ridge of the roof, a dark silhouette rimmed with moonlight against the moon's disc, only its amber eyes catching light. Amber light pours from the door and the display window, where one giant pink-frosted donut sits on a stand. Untouched blue snow in the foreground, black pines on both sides.
+SCENE: Wide static shot of the bakery alone in a snowy clearing at midnight. An oversized misty full moon hangs low behind the roofline. The raccoon crouches on the snowy ridge of the roof, a dark silhouette rimmed with moonlight against the moon's disc, ringed tail hanging clear of its body, only its amber eyes catching light. Amber light pours from the door and the display window, where one giant pink-frosted donut sits on a stand. Untouched blue snow in the foreground, black pines on both sides. No other characters.
 
 Vertical 9:16 composition. Faces and key action stay in the middle 65% of the width and above the bottom quarter of the frame, which is left as quiet snow or shadow. One single full-frame scene, not a character sheet.
 ```
@@ -108,7 +117,7 @@ DONUT: one giant ring donut as wide as the raccoon's chest, golden dough, glossy
 
 BAKERY: small two-storey timber bakery with a steep snow-loaded roof, crooked stone chimney with thin smoke, rounded amber-lit door on the left, wide amber display window on the right, hand-painted wooden sign above that reads "24H BAKERY".
 
-SCENE: Eye-level shot in the snow just outside the bakery at the instant of the break-in. The display window bursts outward in a spray of glass, flour and snow. The raccoon explodes out of it toward the camera, hugging the giant donut to its chest with both arms, eyes wide with glee. Behind it, in the amber doorway, the tiny mouse baker throws both paws in the air, mouth open in a scream.
+SCENE: Eye-level shot in the snow just outside the bakery at the instant of the break-in. The display window on the right bursts outward in a spray of glass, flour and snow. The raccoon explodes out of it toward the camera, large in frame, hugging the giant donut to its chest with both arms, eyes wide with glee. Behind it on the left, in the open amber doorway, the tiny mouse baker throws both paws in the air, mouth open in a scream, clearly visible and not hidden by flour. The window display stand is empty. Nobody is on the roof. No cat in this scene.
 
 Vertical 9:16 composition. Faces and key action stay in the middle 65% of the width and above the bottom quarter of the frame, which is left as quiet snow or shadow. One single full-frame scene, not a character sheet.
 ```
@@ -116,7 +125,7 @@ Vertical 9:16 composition. Faces and key action stay in the middle 65% of the wi
 **Motion**
 
 ```text
-Window shatters on the first frame and flour billows out in a white cloud. The raccoon lands, skids, then sprints past the camera to the left on its hind legs with the donut held high. The mouse baker scrambles out of the door after it, stumbles in the snow, then stops center frame hopping and waving both arms in panic. Camera pans left with the raccoon, then settles on the baker.
+Glass is already flying on the first frame and a big white cloud of flour billows out of the broken window. 0 to 1.5 seconds: the raccoon sprints on its hind legs toward the right with the donut and leaves the frame on the right, kicking up snow. 1 to 2.5 seconds: the mouse baker scrambles out of the door after it and stumbles in the snow. 2.5 to 4 seconds: the baker stops center frame, hopping and waving both arms in panic, looking off to the right. Camera eases in on the baker.
 
 Hand-drawn 2D animation on twos, strong poses, squash and stretch, painted background holds still. Keep every character's markings, proportions and colors exactly as in the first frame. Ink outlines stay charcoal and textured. No morphing, no added characters, no text, no camera cut.
 ```
@@ -194,7 +203,7 @@ RACCOON: lean, scruffy street raccoon, half the cat's height. Slate-grey fur, pa
 
 DONUT: one giant ring donut as wide as the raccoon's chest, golden dough, glossy pink frosting, scattered rainbow sprinkles.
 
-SCENE: Side view at snow level in a moonlit clearing, a tall snow-laden pine and a deep snowdrift on the right. The guard cat hits the raccoon mid-pounce from the left, both off the ground, a huge plume of white snow erupting around them. The giant pink donut has just popped free and spins in the air above, clean and whole. The raccoon's limbs are flung wide, eyes bulging.
+SCENE: Side view at snow level in a moonlit clearing, a tall snow-laden pine and a deep snowdrift on the right. The guard cat leaps in from the left on a four-legged pounce, body stretched long, forepaws slamming into the raccoon, both off the ground, a huge plume of white snow erupting around them. The giant pink donut has just popped free and spins in the air above, clean and whole. The raccoon is knocked backward to the right, limbs flung wide, eyes bulging. Slapstick cartoon energy, nobody is hurt.
 
 Vertical 9:16 composition. Faces and key action stay in the middle 65% of the width and above the bottom quarter of the frame, which is left as quiet snow or shadow. One single full-frame scene, not a character sheet.
 ```
@@ -202,7 +211,7 @@ Vertical 9:16 composition. Faces and key action stay in the middle 65% of the wi
 **Motion**
 
 ```text
-Impact on the first frame: snow explodes outward and fills the frame. Camera tracks right. The donut spins up and sails out of the top left of frame toward the bakery. The raccoon tumbles through the air into the snowdrift under the pine and snow drops from the branches on top of it. The powder clears to show the cat planted in a wide, low stance, glaring. The raccoon's head pops out, snarls once, meets the cat's stare, then sinks slowly back behind the drift until only its ears show.
+Impact on the first frame: the snow burst grows into a huge white explosion that fills the frame. Camera tracks right. The donut spins up and sails out of the top left of frame toward the bakery. The raccoon tumbles through the air into the snowdrift under the pine and snow drops from the branches on top of it. The powder clears to show the cat planted in a wide, low stance, glaring. The raccoon's head pops out, snarls once, meets the cat's stare, then sinks slowly back behind the drift until only its ears show.
 
 Hand-drawn 2D animation on twos, strong poses, squash and stretch, painted background holds still. Keep every character's markings, proportions and colors exactly as in the first frame. Ink outlines stay charcoal and textured. No morphing, no added characters, no text, no camera cut.
 ```
@@ -322,7 +331,7 @@ GUARD CAT: enormous, powerfully muscled orange tabby built like a bulldog, massi
 
 RACCOON: lean, scruffy street raccoon, half the cat's height. Slate-grey fur, pale cream muzzle and brow stripes, crisp black bandit mask across the eyes, bushy tail with five charcoal rings, small notch torn from the left ear, narrow amber eyes, crooked grin. No clothing.
 
-SCENE: Tight close-up of the guard cat on the left and the raccoon on the right, heads and shoulders, side by side against a soft dark blue forest. Both look out toward the camera with poker faces, a crumb on the cat's chin. Faint amber light catches the inner edges of their faces, cold moonlight the outer edges.
+SCENE: Tight close-up of two partners in crime, the big guard cat on the left and the smaller raccoon on the right, heads and shoulders, filling most of the frame, side by side deep in a dark blue snowy forest, soft trunks behind them, no buildings in sight. They have turned their heads toward each other in three-quarter view and their eyes meet. Both wear the same scheming, one-sided smirk, each with one eyebrow raised, matching expressions. A croissant crumb on the cat's chin. Faint amber light catches the inner edges of their faces, cold moonlight the outer edges. Both faces fully visible at a similar height.
 
 Vertical 9:16 composition. Faces and key action stay in the middle 65% of the width and above the bottom quarter of the frame, which is left as quiet snow or shadow. One single full-frame scene, not a character sheet.
 ```
@@ -330,9 +339,9 @@ Vertical 9:16 composition. Faces and key action stay in the middle 65% of the wi
 **Motion**
 
 ```text
-Both hold still for a beat, then slowly turn their heads toward each other at the same speed. Their eyes meet and the same scheming, one-sided smirk spreads across both faces at once. One eyebrow each goes up. Hold.
+The clip ends on the supplied picture. It starts with both characters facing the camera with blank poker faces and holds for half a second. By 1 second they have turned their heads toward each other at the same speed, their eyes meet, and the same one-sided smirk spreads across both faces at once as one eyebrow each goes up. Hold the supplied pose to the end.
 
 Hand-drawn 2D animation on twos, strong poses, squash and stretch, painted background holds still. Keep every character's markings, proportions and colors exactly as in the first frame. Ink outlines stay charcoal and textured. No morphing, no added characters, no text, no camera cut.
 ```
 
-Timing: The smirks should be complete by 30.5 s. Caption sits low in frame from 29.7 s to 31.7 s.
+Timing: This still is the last frame, so attach it as the end frame and leave the start frame empty. If your tool only takes a start frame, use it there and ask for a slow blink and a growing smirk instead. The smirks should be complete by 30.5 s. Caption sits low in frame from 29.7 s to 31.7 s.

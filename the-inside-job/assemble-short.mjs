@@ -179,12 +179,13 @@ function drawCaptions(x, t) {
   for (const c of CAPTIONS) {
     if (t < c.from || t >= c.to) continue;
     x.font = `${FONT}px Inter400`; x.textAlign = 'center'; x.textBaseline = 'alphabetic';
-    const lines = wrapCaption(x, c.text), base = H - SAFE.bottom - (wide ? 0 : 110) - (lines.length - 1) * LEADING;
+    const lines = wrapCaption(x, c.text), base = H - SAFE.bottom - (wide ? 0 : 50) - (lines.length - 1) * LEADING;
     x.save();
     x.globalAlpha = smooth((t - c.from) / 0.14 + 0.15) * smooth((c.to - t) / 0.18);
     x.fillStyle = '#fff';
-    for (const [blur, alpha, dy] of [[26, 0.6, 3], [7, 0.55, 2]]) { // wide soft shadow, then a tight one for snow
-      x.shadowColor = `rgba(6,12,24,${alpha})`; x.shadowBlur = blur * UNIT; x.shadowOffsetY = dy * UNIT;
+    // Most captions land on pale snow, so the soft shadow is built up in layers, wide to tight.
+    for (const [blur, alpha, dy] of [[70, 0.85, 4], [70, 0.85, 4], [30, 0.8, 3], [30, 0.8, 3], [8, 0.75, 2]]) {
+      x.shadowColor = `rgba(8,20,42,${alpha})`; x.shadowBlur = blur * UNIT; x.shadowOffsetY = dy * UNIT;
       lines.forEach((l, i) => x.fillText(l, W / 2, base + i * LEADING));
     }
     x.restore();
